@@ -10,6 +10,11 @@ def default():
 def help():
     return "Qual a sua duvida? 1- Funcionalidades 2- Desing 3- Atualizações"
 
+@app.route("/usuarios")
+def users():
+    return "João Pedro, Augusto, Maria, Beatriz"
+
+
 if __name__ == "__main__":
     app.run()
 

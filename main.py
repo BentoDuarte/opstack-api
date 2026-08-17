@@ -14,6 +14,10 @@ def help():
 def users():
     return "João Pedro, Augusto, Maria, Beatriz"
 
+@app.route("/sobre")
+def sobre():
+    return "Api direcionada aos usuarios"
+
 
 if __name__ == "__main__":
     app.run()

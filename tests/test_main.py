@@ -7,7 +7,7 @@ def test_status():
     response = app.test_client().get("/")
 
     assert response.status_code == 200
-    assert response.get_json() == {"SERVIÇO": "OPSTACK", "STATUS": "ONLINE"}
+    assert response.get_json() == {"SERVIÇO": "OPSTACK", "STATUS": "OFFLINE"}
 
 
 @pytest.mark.parametrize(

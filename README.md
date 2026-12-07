@@ -24,8 +24,7 @@ No Windows, use `py -3 -m venv venv` para criar o ambiente e `source venv/Script
 Instale as dependências da API e o Flake8 dentro do ambiente virtual.
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install flake8
+python -m pip install -r requirements-dev.txt
 ```
 
 Na raiz do projeto, instale o hook local de pré-commit. Cada pessoa da equipe deve repetir este passo depois de clonar o repositório.
@@ -61,7 +60,14 @@ Execute o Flake8 manualmente com o ambiente virtual ativo.
 python -m flake8 main.py
 ```
 
-Antes de cada commit, o hook executa o Flake8 no `main.py` da pasta de trabalho. Se a verificação falhar, o Git bloqueia o commit. A versão atual do projeto já contém problemas de estilo. Corrija as ocorrências apontadas pelo Flake8 antes de tentar fazer o commit novamente.
+Antes de cada commit, o hook executa o Flake8 no `main.py` da pasta de trabalho. Se a verificação falhar, o Git bloqueia o commit.
+
+Em pushes e Pull Requests, o GitHub Actions executa o Flake8 e os testes com cobertura no Python 3.12. Para rodar as mesmas verificações localmente:
+
+```bash
+python -m flake8 main.py tests
+python -m pytest --cov=main --cov-report=term-missing
+```
 
 ## Como contribuir
 

@@ -20,4 +20,4 @@ jobs:
       - name: Executar Flake8
         run: python -m flake8 main.py tests
       - name: Executar testes com cobertura
-        run: python -m pytest --cov=main --cov-report=term-missing
+        run: python -m pytest

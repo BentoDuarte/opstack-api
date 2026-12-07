@@ -62,12 +62,17 @@ python -m flake8 main.py
 
 Antes de cada commit, o hook executa o Flake8 no `main.py` da pasta de trabalho. Se a verificação falhar, o Git bloqueia o commit.
 
-Em pushes e Pull Requests, o GitHub Actions executa o Flake8 e os testes com cobertura no Python 3.12. Para rodar as mesmas verificações localmente:
+## Rodando os testes
+
+Com o ambiente virtual ativo e as dependências de `requirements-dev.txt` instaladas, execute:
 
 ```bash
-python -m flake8 main.py tests
-python -m pytest --cov=main --cov-report=term-missing
+python -m pytest
 ```
+
+O `pytest.ini` configura a coleta em `tests/` e exibe a cobertura de `main.py` com as linhas que ficaram sem teste. A meta mínima é de **90%**. A suíte cobre as cinco rotas e respostas de erro HTTP. O mínimo de 90% mantém a maior parte do código sob teste e permite que o bloco de inicialização do servidor fique fora dos testes, que usam o cliente do Flask. Uma cobertura abaixo da meta faz o comando falhar.
+
+Em pushes e Pull Requests, o GitHub Actions roda o mesmo comando e verifica o estilo com o Flake8 no Python 3.12.
 
 ## Como contribuir
 

@@ -24,3 +24,18 @@ def test_information_routes(route, expected_text):
 
     assert response.status_code == 200
     assert expected_text in response.get_data(as_text=True)
+
+
+def test_unknown_route_returns_not_found():
+    response = app.test_client().get("/rota-inexistente")
+
+    assert response.status_code == 404
+
+
+def test_status_rejects_post():
+    response = app.test_client().post("/")
+
+    assert response.status_code == 405
+    allowed_methods = response.headers["Allow"].split(", ")
+    assert "GET" in allowed_methods
+    assert "POST" not in allowed_methods
